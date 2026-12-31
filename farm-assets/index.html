@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Meadow Grove · 原创等距 2.5D 农场素材包</title>
+<style>
+  :root {
+    --cream: #fbf6e9;
+    --ink: #3d3522;
+    --muted: #7c6f55;
+    --wood: #b8783e;
+    --line: #e5d9be;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    background: var(--cream);
+    color: var(--ink);
+  }
+  header {
+    padding: 30px 40px 24px;
+    background: linear-gradient(135deg, #f7ebcf 0%, #e9f3d8 100%);
+    border-bottom: 1px solid var(--line);
+  }
+  header h1 { margin: 0 0 8px; font-size: 28px; letter-spacing: .3px; }
+  header p { margin: 0; color: var(--muted); font-size: 14px; line-height: 1.6; }
+  .tag {
+    display: inline-block; padding: 3px 10px; margin-right: 8px; margin-bottom: 8px;
+    background: #fff9ec; border: 1px solid var(--line); border-radius: 999px;
+    font-size: 12px; color: var(--muted);
+  }
+  main { max-width: 1240px; margin: 0 auto; padding: 28px 40px 60px; }
+  h2 { font-size: 19px; margin: 0 0 14px; }
+  .section { margin-bottom: 44px; }
+  .hint { font-size: 13px; color: var(--muted); margin: -6px 0 16px; }
+  .cat-title { font-size: 13px; font-weight: 600; color: var(--muted); margin: 18px 0 10px; }
+  .gallery { display: grid; grid-template-columns: repeat(auto-fill, minmax(170px, 1fr)); gap: 16px; }
+  .card {
+    background: #fffdf6; border: 1px solid var(--line); border-radius: 14px;
+    padding: 10px; text-align: center; text-decoration: none; color: inherit;
+    transition: transform .15s, box-shadow .15s;
+  }
+  .card:hover { transform: translateY(-2px); box-shadow: 0 8px 20px rgba(90,70,30,.10); }
+  .thumb {
+    height: 150px; display: flex; align-items: center; justify-content: center;
+    border-radius: 10px;
+    background-color: #efe7d2;
+    background-image: linear-gradient(45deg, #e7ddc4 25%, transparent 25%),
+                      linear-gradient(-45deg, #e7ddc4 25%, transparent 25%),
+                      linear-gradient(45deg, transparent 75%, #e7ddc4 75%),
+                      linear-gradient(-45deg, transparent 75%, #e7ddc4 75%);
+    background-size: 20px 20px;
+    background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+  }
+  .thumb img { width: 100%; height: 100%; object-fit: contain; }
+  .card .name { font-weight: 600; font-size: 14px; margin-top: 8px; }
+  .card .meta { font-size: 11px; color: var(--muted); margin-top: 2px; }
+
+  .studio { display: grid; grid-template-columns: 260px 1fr; gap: 24px; align-items: start; }
+  .palette {
+    background: #fffdf6; border: 1px solid var(--line); border-radius: 14px; padding: 14px;
+  }
+  .palette h3 { margin: 0 0 10px; font-size: 14px; }
+  .palette h4 { margin: 12px 0 8px; font-size: 11px; text-transform: uppercase; letter-spacing: .6px; color: var(--muted); }
+  .palette button {
+    display: flex; align-items: center; gap: 10px; width: 100%;
+    background: #fff; border: 1px solid var(--line); border-radius: 10px;
+    padding: 5px 9px; margin-bottom: 7px; cursor: pointer; font-size: 13px; color: var(--ink);
+    text-align: left;
+  }
+  .palette button.active { border-color: var(--wood); background: #fff3de; box-shadow: 0 0 0 2px #f0d3a1; }
+  .palette button img { width: 36px; height: 36px; object-fit: contain; }
+  .actions { display: flex; gap: 8px; margin-top: 12px; }
+  .actions button {
+    flex: 1; padding: 8px; border: 1px solid var(--line); background: #f7eed8;
+    border-radius: 8px; cursor: pointer; font-size: 12px; color: var(--ink);
+  }
+  .actions button:hover { background: #efdfbc; }
+
+  .stage-wrap {
+    background: radial-gradient(circle at 50% 30%, #e9f3d8 0%, #dfeccb 100%);
+    border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+    display: flex; justify-content: center; align-items: center; min-height: 540px;
+    position: relative;
+  }
+  #stage { position: relative; width: 860px; height: 540px; }
+  .tile {
+    position: absolute; width: 128px; height: 64px; cursor: pointer;
+    clip-path: polygon(50% 0%, 100% 50%, 50% 100%, 0% 50%);
+    transition: filter .12s;
+  }
+  .tile:hover { filter: brightness(1.07); }
+  .ground {
+    position: absolute; width: 128px; height: 128px; pointer-events: none;
+    filter: drop-shadow(0 2px 2px rgba(55,45,20,.10));
+  }
+  .placed {
+    position: absolute; width: 160px; height: 160px; pointer-events: none;
+    filter: drop-shadow(0 5px 4px rgba(55, 45, 20, .18));
+  }
+  .hud {
+    display: flex; gap: 14px; align-items: center; padding: 10px 18px;
+    background: #f3dfb0; border: 1px solid #d9bd86; border-radius: 999px;
+    width: fit-content; margin: 0 auto 16px; box-shadow: 0 4px 12px rgba(90,70,30,.12);
+  }
+  .hud .slot { display: flex; align-items: center; gap: 6px; font-weight: 700; font-size: 15px; }
+  .hud .slot img { width: 42px; height: 42px; object-fit: contain; }
+  .ui-kit {
+    display: flex; flex-wrap: wrap; gap: 22px; align-items: center; justify-content: center;
+    margin-top: 14px; padding: 22px; background: #fffdf6; border: 1px solid var(--line); border-radius: 14px;
+  }
+  .ui-kit img { object-fit: contain; }
+  .ui-kit .button { width: 220px; height: 82px; }
+  .ui-kit .panel { width: 260px; height: 170px; }
+  .ui-kit .bar { width: 260px; height: 64px; }
+  .ui-kit .checkbox { width: 64px; height: 64px; }
+  .ui-kit .tab { width: 120px; height: 64px; }
+  .ui-kit .toggle { width: 120px; height: 64px; }
+  .ui-kit .dropdown { width: 220px; height: 64px; }
+  .ui-kit .tooltip { width: 180px; height: 90px; }
+  .ui-kit .radio { width: 64px; height: 64px; }
+  .ui-kit .color { width: 120px; height: 64px; }
+  pre {
+    background: #2e2a20; color: #f3e9cf; padding: 14px; border-radius: 10px;
+    font-size: 12px; overflow: auto; max-height: 220px; margin: 0;
+  }
+  @media (max-width: 900px) { .studio { grid-template-columns: 1fr; } main, header { padding-left: 20px; padding-right: 20px; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Meadow Grove · 原创等距 2.5D 农场素材包</h1>
+  <p>为农场经营类游戏独立设计的原创美术素材，不复制任何现有商业游戏的角色、建筑或 UI。共 130 件 512×512 透明 PNG，场景物件底部锚点对齐、UI 图标与组件居中锚点对齐。</p>
+  <div>
+    <span class="tag">等距 2.5D · 45°</span>
+    <span class="tag">手绘柔和明暗 + 清晰描边</span>
+    <span class="tag">130 件透明 PNG</span>
+    <span class="tag">场景锚点 (256, 471) · UI 锚点 (256, 256)</span>
+  </div>
+</header>
+<main>
+  <section class="section">
+    <h2>UI 图标与组件预览</h2>
+    <div class="hud" id="hud"></div>
+    <div class="ui-kit" id="uikit"></div>
+  </section>
+
+  <section class="section">
+    <h2>素材总览</h2>
+    <p class="hint">棋盘格用于展示透明通道。点击卡片可打开原始 PNG。</p>
+    <div id="gallery"></div>
+  </section>
+
+  <section class="section">
+    <h2>等距场景试摆</h2>
+    <p class="hint">选「地面瓦片」再点格子可铺草地或耕地；选「建筑 / 作物 / 装饰 / 动物」再点格子可放置物件。可清空、载入示例布局或导出坐标 JSON。</p>
+    <div class="studio">
+      <div class="palette">
+        <div id="palette"></div>
+        <div class="actions">
+          <button id="clear">清空物件</button>
+          <button id="demo">示例布局</button>
+        </div>
+      </div>
+      <div class="stage-wrap"><div id="stage"></div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>摆放数据预览</h2>
+    <pre id="layout"></pre>
+  </section>
+</main>
+<script>
+const assets = [
+  { id: "barn",          label: "谷仓",     cat: "buildings" },
+  { id: "farmhouse",     label: "农舍",     cat: "buildings" },
+  { id: "windmill",      label: "风车",     cat: "buildings" },
+  { id: "silo",          label: "粮仓",     cat: "buildings" },
+  { id: "chicken_coop",  label: "鸡舍",     cat: "buildings" },
+  { id: "well",          label: "水井",     cat: "buildings" },
+  { id: "market_stall",  label: "集市摊位", cat: "buildings" },
+  { id: "greenhouse",    label: "温室",     cat: "buildings" },
+  { id: "stable",        label: "马厩",     cat: "buildings" },
+  { id: "outdoor_oven",  label: "室外炉灶", cat: "buildings" },
+  { id: "farm_shed",     label: "农具棚",   cat: "buildings" },
+  { id: "smokehouse",    label: "烟熏房",   cat: "buildings" },
+  { id: "windpump",      label: "抽水风车", cat: "buildings" },
+  { id: "crop_wheat",    label: "小麦田",   cat: "crops" },
+  { id: "crop_carrots",  label: "胡萝卜田", cat: "crops" },
+  { id: "crop_pumpkins", label: "南瓜田",   cat: "crops" },
+  { id: "crop_berries",  label: "草莓田",   cat: "crops" },
+  { id: "crop_wheat_sprout",   label: "小麦幼苗",   cat: "crops" },
+  { id: "crop_carrot_sprout",  label: "胡萝卜幼苗", cat: "crops" },
+  { id: "crop_pumpkin_sprout", label: "南瓜幼苗",   cat: "crops" },
+  { id: "crop_berry_sprout",   label: "草莓幼苗",   cat: "crops" },
+  { id: "crop_corn",     label: "玉米田",   cat: "crops" },
+  { id: "crop_tomato",   label: "番茄田",   cat: "crops" },
+  { id: "crop_corn_sprout", label: "玉米幼苗", cat: "crops" },
+  { id: "crop_tomato_sprout", label: "番茄幼苗", cat: "crops" },
+  { id: "crop_potato",   label: "土豆田",   cat: "crops" },
+  { id: "crop_potato_sprout", label: "土豆幼苗", cat: "crops" },
+  { id: "crop_onion",    label: "洋葱田",   cat: "crops" },
+  { id: "crop_onion_sprout", label: "洋葱幼苗", cat: "crops" },
+  { id: "crop_lettuce",  label: "生菜田",   cat: "crops" },
+  { id: "crop_lettuce_sprout", label: "生菜幼苗", cat: "crops" },
+  { id: "grass_tile",    label: "草地瓦片", cat: "tiles" },
+  { id: "tilled_tile",   label: "耕地瓦片", cat: "tiles" },
+  { id: "stone_path",    label: "石板路",   cat: "tiles" },
+  { id: "grass_autumn",  label: "秋季草地", cat: "tiles" },
+  { id: "grass_snow",    label: "雪地瓦片", cat: "tiles" },
+  { id: "dirt_tile",     label: "泥土地块", cat: "tiles" },
+  { id: "water_tile",    label: "水面瓦片", cat: "tiles" },
+  { id: "gravel_tile",   label: "砾石地块", cat: "tiles" },
+  { id: "flower_tile",   label: "花卉地块", cat: "tiles" },
+  { id: "mud_tile",      label: "泥土地块", cat: "tiles" },
+  { id: "sand_tile",     label: "沙土地块", cat: "tiles" },
+  { id: "reed_tile",     label: "芦苇地块", cat: "tiles" },
+  { id: "clover_tile",   label: "三叶草地块", cat: "tiles" },
+  { id: "cow",           label: "奶牛",     cat: "animals" },
+  { id: "chicken",       label: "母鸡",     cat: "animals" },
+  { id: "sheep",         label: "绵羊",     cat: "animals" },
+  { id: "pig",           label: "小猪",     cat: "animals" },
+  { id: "duck",          label: "鸭子",     cat: "animals" },
+  { id: "goat",          label: "山羊",     cat: "animals" },
+  { id: "rabbit",        label: "兔子",     cat: "animals" },
+  { id: "horse",         label: "马",       cat: "animals" },
+  { id: "goose",         label: "鹅",       cat: "animals" },
+  { id: "turkey",        label: "火鸡",     cat: "animals" },
+  { id: "calf",          label: "小牛",     cat: "animals" },
+  { id: "donkey",        label: "驴",       cat: "animals" },
+  { id: "frog",          label: "青蛙",     cat: "animals" },
+  { id: "ox",            label: "公牛",     cat: "animals" },
+  { id: "squirrel",      label: "松鼠",     cat: "animals" },
+  { id: "peacock",       label: "孔雀",     cat: "animals" },
+  { id: "hedgehog",      label: "刺猬",     cat: "animals" },
+  { id: "lamb",          label: "羊羔",     cat: "animals" },
+  { id: "duckling",      label: "小鸭",     cat: "animals" },
+  { id: "oak_tree",      label: "橡树",     cat: "decor" },
+  { id: "apple_tree",    label: "苹果树",   cat: "decor" },
+  { id: "fence",         label: "木栅栏",   cat: "decor" },
+  { id: "hay_crate",     label: "干草与木箱", cat: "decor" },
+  { id: "flower_bed",    label: "花圃",     cat: "decor" },
+  { id: "pond",          label: "池塘",     cat: "decor" },
+  { id: "signpost",      label: "路标",     cat: "decor" },
+  { id: "scarecrow",     label: "稻草人",   cat: "decor" },
+  { id: "beehive",       label: "蜂箱",     cat: "decor" },
+  { id: "streetlamp",    label: "路灯",     cat: "decor" },
+  { id: "bench",         label: "长凳",     cat: "decor" },
+  { id: "laundry_line",  label: "洗衣绳",   cat: "decor" },
+  { id: "water_trough",  label: "饮水槽",   cat: "decor" },
+  { id: "farm_cart",     label: "手推车",   cat: "decor" },
+  { id: "garden_arch",   label: "花园拱门", cat: "decor" },
+  { id: "wooden_bridge", label: "木桥",     cat: "decor" },
+  { id: "mailbox",       label: "邮箱",     cat: "decor" },
+  { id: "birdbath",      label: "鸟浴盆",   cat: "decor" },
+  { id: "water_wheel",   label: "水车",     cat: "decor" },
+  { id: "stone_wall",    label: "石墙",     cat: "decor" },
+  { id: "compost_bin",   label: "堆肥箱",   cat: "decor" },
+  { id: "wood_pile",     label: "木柴堆",   cat: "decor" },
+  { id: "picnic_table",  label: "野餐桌",   cat: "decor" },
+  { id: "wheelbarrow",   label: "独轮车",   cat: "decor" },
+  { id: "ui_coin",       label: "金币",     cat: "ui" },
+  { id: "ui_energy",     label: "体力",     cat: "ui" },
+  { id: "ui_seedbag",    label: "种子袋",   cat: "ui" },
+  { id: "ui_boost",      label: "加速时钟", cat: "ui" },
+  { id: "ui_wood",       label: "木材",     cat: "ui" },
+  { id: "ui_star",       label: "星级",     cat: "ui" },
+  { id: "ui_basket",     label: "收获篮",   cat: "ui" },
+  { id: "ui_watering_can", label: "洒水壶", cat: "ui" },
+  { id: "ui_hoe",        label: "锄头",     cat: "ui" },
+  { id: "ui_shovel",     label: "铁锹",     cat: "ui" },
+  { id: "ui_egg",        label: "鸡蛋",     cat: "ui" },
+  { id: "ui_milk",       label: "牛奶罐",   cat: "ui" },
+  { id: "ui_harvest",    label: "丰收袋",   cat: "ui" },
+  { id: "ui_settings",   label: "设置",     cat: "ui" },
+  { id: "ui_close",      label: "关闭",     cat: "ui" },
+  { id: "ui_map",        label: "农场地图", cat: "ui" },
+  { id: "ui_button_primary", label: "主按钮", cat: "ui" },
+  { id: "ui_panel_wood", label: "木质面板", cat: "ui" },
+  { id: "ui_progress_bar", label: "进度条", cat: "ui" },
+  { id: "ui_checkbox",   label: "勾选框",   cat: "ui" },
+  { id: "ui_slider",     label: "滑块",     cat: "ui" },
+  { id: "ui_tab",        label: "标签页",   cat: "ui" },
+  { id: "ui_toggle",     label: "开关",     cat: "ui" },
+  { id: "ui_dropdown",   label: "下拉选择", cat: "ui" },
+  { id: "ui_tooltip",    label: "提示气泡", cat: "ui" },
+  { id: "ui_radio",      label: "单选按钮", cat: "ui" },
+  { id: "ui_color_picker", label: "调色盘", cat: "ui" },
+  { id: "ui_search",     label: "搜索",     cat: "ui" },
+  { id: "ui_filter",     label: "筛选",     cat: "ui" },
+  { id: "ui_notification", label: "通知",   cat: "ui" },
+  { id: "ui_arrow",      label: "方向箭头", cat: "ui" },
+  { id: "ui_lock",       label: "锁定",     cat: "ui" },
+  { id: "ui_play",       label: "播放",     cat: "ui" },
+  { id: "ui_pause",      label: "暂停",     cat: "ui" },
+  { id: "ui_inventory",  label: "背包",     cat: "ui" },
+  { id: "ui_shop",       label: "商店",     cat: "ui" },
+  { id: "ui_home",       label: "主页",     cat: "ui" },
+  { id: "ui_clock",      label: "时钟",     cat: "ui" },
+  { id: "ui_calendar",   label: "日历",     cat: "ui" },
+  { id: "ui_water_drop", label: "水滴",     cat: "ui" },
+  { id: "ui_fertilizer", label: "肥料",     cat: "ui" },
+  { id: "ui_seed",       label: "种子",     cat: "ui" },
+  { id: "ui_heart",      label: "爱心",     cat: "ui" },
+];
+const CAT_LABELS = {
+  buildings: "建筑", crops: "作物地块", tiles: "地面瓦片",
+  animals: "动物", decor: "装饰与道具", ui: "UI 图标与组件"
+};
+const src = id => `png/${id}.png`;
+const ROWS = 6, COLS = 6, TW = 128, TH = 64, ORIGIN_X = 430, ORIGIN_Y = 70;
+const stage = document.getElementById("stage");
+const placed = new Map();
+const grounds = new Map();
+let selected = "barn";
+
+const pos = (r, c) => ({
+  x: ORIGIN_X + (c - r) * (TW / 2),
+  y: ORIGIN_Y + (c + r) * (TH / 2),
+});
+
+for (let r = 0; r < ROWS; r++) {
+  for (let c = 0; c < COLS; c++) {
+    const p = pos(r, c);
+    const tile = document.createElement("div");
+    tile.className = "tile";
+    tile.style.left = (p.x - TW / 2) + "px";
+    tile.style.top = (p.y - TH / 2) + "px";
+    tile.style.background = (r + c) % 2 ? "#82c45e" : "#78ba55";
+    tile.style.zIndex = 1;
+    tile.title = `(${r}, ${c})`;
+    tile.addEventListener("click", () => {
+      const a = assets.find(x => x.id === selected);
+      if (a.cat === "tiles") grounds.set(`${r},${c}`, selected);
+      else placed.set(`${r},${c}`, selected);
+      render();
+    });
+    stage.appendChild(tile);
+  }
+}
+
+function render() {
+  stage.querySelectorAll(".ground, .placed").forEach(el => el.remove());
+  for (const [key, id] of grounds) {
+    const [r, c] = key.split(",").map(Number);
+    const p = pos(r, c);
+    const img = document.createElement("img");
+    img.className = "ground";
+    img.src = src(id);
+    // canvas 512 scaled to 128px: bottom anchor 471 => y - 117.75
+    img.style.left = (p.x - 64) + "px";
+    img.style.top = (p.y - 118) + "px";
+    img.style.zIndex = 2 + (r + c) * 0.01;
+    stage.appendChild(img);
+  }
+  for (const [key, id] of placed) {
+    const [r, c] = key.split(",").map(Number);
+    const p = pos(r, c);
+    const img = document.createElement("img");
+    img.className = "placed";
+    img.src = src(id);
+    // canvas 512 scaled to 160px: bottom anchor 471 => y - 147
+    img.style.left = (p.x - 80) + "px";
+    img.style.top = (p.y - 147) + "px";
+    img.style.zIndex = 10 + r + c;
+    stage.appendChild(img);
+  }
+  const data = {
+    ground: [...grounds.entries()].map(([key, asset]) => {
+      const [row, col] = key.split(",").map(Number); return { asset, row, col };
+    }),
+    objects: [...placed.entries()].map(([key, asset]) => {
+      const [row, col] = key.split(",").map(Number); return { asset, row, col };
+    }),
+  };
+  document.getElementById("layout").textContent = JSON.stringify(data, null, 2);
+}
+
+// HUD
+const hud = document.getElementById("hud");
+[["ui_coin", "120"], ["ui_energy", "24/30"], ["ui_seedbag", "8"], ["ui_wood", "16"],
+ ["ui_basket", "12"], ["ui_watering_can", "1"], ["ui_boost", "×2"], ["ui_star", "3"]].forEach(([id, val]) => {
+  const slot = document.createElement("div");
+  slot.className = "slot";
+  slot.innerHTML = `<img src="${src(id)}" alt="${id}"><span>${val}</span>`;
+  hud.appendChild(slot);
+});
+
+const uikit = document.getElementById("uikit");
+[["ui_panel_wood", "panel"], ["ui_progress_bar", "bar"], ["ui_button_primary", "button"],
+ ["ui_slider", "bar"], ["ui_checkbox", "checkbox"], ["ui_tab", "tab"],
+ ["ui_toggle", "toggle"], ["ui_dropdown", "dropdown"], ["ui_tooltip", "tooltip"],
+ ["ui_radio", "radio"], ["ui_color_picker", "color"]].forEach(([id, cls]) => {
+  const img = document.createElement("img");
+  img.className = cls;
+  img.src = src(id);
+  img.alt = id;
+  uikit.appendChild(img);
+});
+
+// Gallery grouped by category
+const gallery = document.getElementById("gallery");
+for (const [cat, label] of Object.entries(CAT_LABELS)) {
+  const title = document.createElement("div");
+  title.className = "cat-title";
+  title.textContent = label;
+  gallery.appendChild(title);
+  const grid = document.createElement("div");
+  grid.className = "gallery";
+  for (const a of assets.filter(x => x.cat === cat)) {
+    const card = document.createElement("a");
+    card.className = "card";
+    card.href = src(a.id);
+    card.target = "_blank";
+    card.innerHTML = `<div class="thumb"><img src="${src(a.id)}" alt="${a.label}"></div>
+      <div class="name">${a.label}</div><div class="meta">${a.id}.png · 512×512</div>`;
+    grid.appendChild(card);
+  }
+  gallery.appendChild(grid);
+}
+
+// Palette
+const palette = document.getElementById("palette");
+const GROUPS = [
+  ["tiles", "地面瓦片（点击铺地）"],
+  ["buildings", "建筑"],
+  ["crops", "作物地块"],
+  ["animals", "动物"],
+  ["decor", "装饰与道具"],
+];
+function renderPalette() {
+  palette.innerHTML = "";
+  for (const [cat, title] of GROUPS) {
+    const h = document.createElement("h4");
+    h.textContent = title;
+    palette.appendChild(h);
+    for (const a of assets.filter(x => x.cat === cat)) {
+      const btn = document.createElement("button");
+      btn.className = a.id === selected ? "active" : "";
+      btn.innerHTML = `<img src="${src(a.id)}" alt=""> <span>${a.label}</span>`;
+      btn.addEventListener("click", () => { selected = a.id; renderPalette(); });
+      palette.appendChild(btn);
+    }
+  }
+}
+renderPalette();
+
+document.getElementById("clear").addEventListener("click", () => { placed.clear(); render(); });
+document.getElementById("demo").addEventListener("click", () => {
+  placed.clear(); grounds.clear();
+  Object.entries({
+    "1,1": "barn", "1,3": "farmhouse", "3,1": "windmill", "3,3": "silo",
+    "2,2": "well", "0,4": "chicken_coop", "2,0": "cow", "3,0": "sheep",
+    "5,1": "pig", "1,4": "chicken", "0,0": "oak_tree", "5,0": "apple_tree",
+    "1,0": "fence", "2,1": "fence", "0,2": "hay_crate", "0,3": "flower_bed",
+    "5,4": "pond", "4,0": "market_stall", "3,5": "signpost",
+    "0,5": "greenhouse", "2,3": "scarecrow", "0,1": "beehive",
+    "1,5": "stable", "5,5": "horse", "2,5": "duck", "1,2": "crop_corn",
+    "3,2": "streetlamp", "3,3": "bench", "4,5": "water_trough",
+    "4,2": "crop_wheat", "4,3": "crop_carrots", "4,4": "crop_pumpkins",
+    "3,4": "crop_berries", "2,4": "crop_wheat_sprout", "5,2": "crop_carrot_sprout",
+    "5,3": "crop_pumpkin_sprout", "4,1": "crop_berry_sprout",
+  }).forEach(([k, v]) => placed.set(k, v));
+  [["1,2"], ["4,2"], ["4,3"], ["4,4"], ["3,4"], ["2,4"], ["5,2"], ["5,3"], ["4,1"]].forEach(([k]) => grounds.set(k, "tilled_tile"));
+  [["2,3"], ["3,2"], ["4,5"]].forEach(([k]) => grounds.set(k, "stone_path"));
+  render();
+});
+render();
+</script>
+</body>
+</html>
