@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <meta name="theme-color" content="#ffd6ec" />
+  <title>糖果森林贪吃蛇 3D · 原型</title>
+  <style>
+    :root {
+      --pink: #ff6fa5;
+      --pink-d: #e0497f;
+      --mint: #5fd6a6;
+      --cream: #fff6ec;
+      --ink: #4a2b3d;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    html, body { width: 100%; height: 100%; overflow: hidden; background: #bfe8ff;
+      font-family: "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif;
+      color: var(--ink); user-select: none; -webkit-user-select: none; touch-action: none; }
+    #app { position: fixed; inset: 0; }
+    canvas { display: block; }
+
+    .panel {
+      position: absolute; z-index: 10;
+      background: rgba(255, 250, 244, .82);
+      border: 3px solid #fff;
+      border-radius: 22px;
+      box-shadow: 0 10px 30px rgba(190, 80, 140, .22);
+      backdrop-filter: blur(6px);
+    }
+
+    /* 顶部 HUD */
+    #hud { top: 12px; left: 50%; transform: translateX(-50%);
+      display: flex; gap: 18px; align-items: center; padding: 8px 18px; font-weight: 700; }
+    #hud .stat { text-align: center; min-width: 62px; }
+    #hud .stat .label { font-size: 11px; opacity: .6; letter-spacing: 1px; }
+    #hud .stat .value { font-size: 20px; line-height: 1.1; }
+    #hud .score .value { color: var(--pink-d); }
+    #hud .divider { width: 2px; align-self: stretch; background: #ffd9e8; border-radius: 2px; }
+    #goal-wrap { min-width: 150px; }
+    #goal-bar { height: 10px; background: #ffe3ee; border-radius: 6px; overflow: hidden; margin-top: 4px; }
+    #goal-fill { height: 100%; width: 0%; background: linear-gradient(90deg, #ff9ec4, var(--pink)); border-radius: 6px; transition: width .25s; }
+    #goal-text { font-size: 12px; font-weight: 700; }
+
+    /* 连击 */
+    #combo { position: absolute; top: 84px; left: 50%; transform: translateX(-50%);
+      z-index: 9; font-size: 26px; font-weight: 900; color: #ff5d7e;
+      text-shadow: 0 2px 0 #fff, 0 4px 10px rgba(255,93,126,.4); opacity: 0; transition: opacity .2s; }
+    #combo.show { opacity: 1; animation: pop .3s ease; }
+    @keyframes pop { 0% { transform: translateX(-50%) scale(.6); } 60% { transform: translateX(-50%) scale(1.2); } 100% { transform: translateX(-50%) scale(1); } }
+
+    /* 道具状态 */
+    #powers { position: absolute; left: 12px; top: 12px; z-index: 10; display: flex; flex-direction: column; gap: 6px; }
+    .power { display: flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 14px;
+      background: rgba(255,250,244,.85); border: 2px solid #fff; font-size: 12px; font-weight: 700;
+      box-shadow: 0 4px 12px rgba(190,80,140,.18); }
+    .power .dot { width: 12px; height: 12px; border-radius: 50%; }
+    .power.hidden { display: none; }
+
+    /* 提示 toast */
+    #toast { position: absolute; top: 40%; left: 50%; transform: translate(-50%,-50%);
+      z-index: 11; padding: 14px 26px; font-size: 24px; font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, #ff7fb0, #ffb15c); border-radius: 18px;
+      border: 3px solid #fff; box-shadow: 0 12px 30px rgba(224,73,127,.4);
+      opacity: 0; pointer-events: none; transition: opacity .25s, transform .25s; }
+    #toast.show { opacity: 1; transform: translate(-50%,-50%) scale(1); }
+
+    /* 遮罩 */
+    .overlay { position: absolute; inset: 0; z-index: 20; display: flex; align-items: center; justify-content: center;
+      background: radial-gradient(ellipse at center, rgba(255,220,238,.35), rgba(120,60,110,.45)); backdrop-filter: blur(3px); }
+    .card { text-align: center; padding: 30px 36px; max-width: 420px; width: calc(100% - 40px);
+      background: rgba(255,251,246,.95); border: 4px solid #fff; border-radius: 28px;
+      box-shadow: 0 20px 50px rgba(160,60,120,.35); }
+    .card h1 { font-size: 30px; margin-bottom: 6px; color: var(--pink-d); letter-spacing: 1px; }
+    .card h2 { font-size: 26px; margin-bottom: 10px; color: var(--pink-d); }
+    .card .sub { font-size: 13px; opacity: .7; margin-bottom: 16px; }
+    .rules { text-align: left; font-size: 13px; line-height: 1.9; margin: 0 auto 18px; max-width: 320px; }
+    .rules b { color: var(--pink-d); }
+    .big-btn { display: inline-block; padding: 13px 40px; font-size: 18px; font-weight: 900; color: #fff;
+      background: linear-gradient(135deg, var(--pink), #ff9a5c); border: 3px solid #fff; border-radius: 999px;
+      cursor: pointer; box-shadow: 0 8px 20px rgba(224,73,127,.45); transition: transform .12s; }
+    .big-btn:active { transform: scale(.94); }
+    .ghost-btn { margin-top: 12px; padding: 8px 20px; font-size: 13px; font-weight: 700; color: var(--pink-d);
+      background: #fff; border: 2px solid #ffd0e2; border-radius: 999px; cursor: pointer; }
+    .final-score { font-size: 46px; font-weight: 900; color: var(--pink-d); margin: 6px 0 2px; }
+    .best { font-size: 13px; opacity: .7; margin-bottom: 16px; }
+
+    /* 暗角 + 飘字 */
+    #vignette { position: fixed; inset: 0; pointer-events: none; z-index: 5;
+      background: radial-gradient(ellipse at center, rgba(255,255,255,0) 58%, rgba(150,60,120,.28) 100%); }
+    #fx-layer { position: fixed; inset: 0; pointer-events: none; z-index: 12; overflow: hidden; }
+    .pop-text { position: absolute; transform: translate(-50%, -50%); white-space: nowrap;
+      font-size: 24px; font-weight: 900; letter-spacing: .5px;
+      text-shadow: 0 2px 0 #fff, 0 0 2px #fff, 0 3px 8px rgba(120,40,90,.35);
+      animation: rise .95s ease-out forwards; }
+    @keyframes rise {
+      0%   { opacity: 0; transform: translate(-50%, -20%) scale(.5); }
+      15%  { opacity: 1; transform: translate(-50%, -50%) scale(1.2); }
+      100% { opacity: 0; transform: translate(-50%, -160%) scale(1); }
+    }
+
+    /* 标题渐变 + 装饰跳动 */
+    .title { font-size: 30px; font-weight: 900; letter-spacing: 1px; margin-bottom: 4px;
+      background: linear-gradient(90deg, #ff5d8f, #ff9a5c, #ffb347, #ff5d8f);
+      background-size: 200% auto; -webkit-background-clip: text; background-clip: text;
+      color: transparent; animation: shimmer 4s linear infinite; }
+    @keyframes shimmer { to { background-position: 200% center; } }
+    .deco { font-size: 26px; letter-spacing: 6px; margin-bottom: 8px; }
+    .deco span { display: inline-block; animation: bob 1.8s ease-in-out infinite; }
+    .deco span:nth-child(2) { animation-delay: .25s; }
+    .deco span:nth-child(3) { animation-delay: .5s; }
+    .deco span:nth-child(4) { animation-delay: .75s; }
+    .deco span:nth-child(5) { animation-delay: 1s; }
+    @keyframes bob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .big-btn:hover { filter: brightness(1.06); }
+    .card { animation: cardIn .45s cubic-bezier(.2,1.3,.4,1); }
+    @keyframes cardIn { from { transform: scale(.85); opacity: 0; } to { transform: scale(1); opacity: 1; } }
+
+    /* 方向按钮 */
+    #pad { position: absolute; right: 14px; bottom: 18px; z-index: 10; display: grid;
+      grid-template-columns: repeat(3, 54px); grid-template-rows: repeat(3, 54px); gap: 6px; }
+    #pad button { border: 3px solid #fff; border-radius: 16px; background: rgba(255,250,244,.8);
+      font-size: 22px; color: var(--pink-d); font-weight: 900; cursor: pointer;
+      box-shadow: 0 5px 12px rgba(190,80,140,.22); }
+    #pad button:active { background: #ffd9e8; transform: scale(.93); }
+    #pad .up { grid-area: 1/2; } #pad .left { grid-area: 2/1; }
+    #pad .right { grid-area: 2/3; } #pad .down { grid-area: 3/2; }
+
+    #mute { position: absolute; right: 14px; top: 12px; z-index: 10; width: 44px; height: 44px;
+      border-radius: 50%; border: 3px solid #fff; background: rgba(255,250,244,.85); font-size: 19px; cursor: pointer;
+      box-shadow: 0 5px 12px rgba(190,80,140,.22); }
+
+    #loading { position: absolute; inset: 0; z-index: 30; display: flex; align-items: center; justify-content: center;
+      background: linear-gradient(160deg, #ffe3f0, #d6f3ff); font-size: 16px; font-weight: 700; color: var(--pink-d); }
+
+    @media (max-width: 640px) {
+      #hud { gap: 10px; padding: 6px 12px; }
+      #hud .stat .value { font-size: 17px; }
+      #goal-wrap { min-width: 110px; }
+      .card { padding: 22px 20px; }
+      .card h1 { font-size: 24px; }
+    }
+  </style>
+</head>
+<body>
+  <div id="app"></div>
+
+  <div id="loading">正在制作糖果森林…</div>
+
+  <!-- HUD -->
+  <div id="hud" class="panel hidden">
+    <div class="stat score"><div class="label">分数</div><div class="value" id="score">0</div></div>
+    <div class="divider"></div>
+    <div class="stat"><div class="label">长度</div><div class="value" id="len">4</div></div>
+    <div class="divider"></div>
+    <div class="stat"><div class="label">关卡</div><div class="value" id="level">1</div></div>
+    <div class="divider"></div>
+    <div id="goal-wrap">
+      <div id="goal-text">目标 0 / 100</div>
+      <div id="goal-bar"><div id="goal-fill"></div></div>
+    </div>
+  </div>
+
+  <div id="combo"></div>
+  <div id="powers"></div>
+  <div id="toast"></div>
+  <div id="fx-layer"></div>
+  <div id="vignette"></div>
+
+  <button id="mute" title="声音开关">🔊</button>
+
+  <!-- 方向按钮 -->
+  <div id="pad">
+    <button class="up" data-dir="up">▲</button>
+    <button class="left" data-dir="left">◀</button>
+    <button class="right" data-dir="right">▶</button>
+    <button class="down" data-dir="down">▼</button>
+  </div>
+
+  <!-- 开始界面 -->
+  <div id="start" class="overlay">
+    <div class="card">
+      <div class="deco"><span>🍭</span><span>🍬</span><span>🧁</span><span>🍩</span><span>🍪</span></div>
+      <h1 class="title">糖果森林贪吃蛇 3D</h1>
+      <div class="sub">卡通动漫 · 商业版原型 Demo</div>
+      <div class="rules">
+        🎮 <b>键盘 WASD / 方向键</b>，手机用 <b>滑动或屏幕按钮</b><br>
+        🍭 吃糖果变长得分，别撞墙、别咬到自己<br>
+        ✨ 金色糖果 <b>+30 分</b>，连续吃触发 <b>连击翻倍</b><br>
+        🎁 吃到道具：<b>加速 / 护盾 / 磁铁 / 缩小</b><br>
+        🌲 棒棒糖树、蘑菇、姜饼屋都是障碍物<br>
+        🏁 达到目标分数即可过关，越往后越快
+      </div>
+      <button id="btn-start" class="big-btn">开始游戏</button>
+      <div class="sub" style="margin-top:12px">最高分：<span id="best-start">0</span></div>
+    </div>
+  </div>
+
+  <!-- 结束界面 -->
+  <div id="over" class="overlay" style="display:none">
+    <div class="card">
+      <div class="deco"><span>🍬</span><span>🍭</span><span>🍩</span></div>
+      <h2 id="over-title">游戏结束</h2>
+      <div class="final-score" id="final-score">0</div>
+      <div class="best">最高分：<span id="best-over">0</span></div>
+      <button id="btn-restart" class="big-btn">再来一局</button>
+    </div>
+  </div>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+</html>
