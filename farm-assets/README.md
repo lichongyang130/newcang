@@ -9,7 +9,7 @@ farm-assets/
 ├── index.html               # 素材总览 + 可交互等距场景试摆页 + UI 预览
 ├── preview.png              # 静态拼图预览
 ├── manifest.json            # 机器可读清单（尺寸、锚点、分类）
-├── png/                     # 游戏-ready 透明 PNG（512×512，共 130 件）
+├── png/                     # 游戏-ready 透明 PNG（512×512，共 150 件）
 ├── raw/                     # 原始生成图（洋红底，1024×1024，无损 WebP；兼容 PNG）
 └── tools/
     ├── process_assets.py    # 色键抠图 -> 统一尺寸/锚点 -> 输出清单
@@ -18,7 +18,7 @@ farm-assets/
     └── export_atlas.py      # 导出网格图集与 rect/anchor/pivot JSON
 ```
 
-## 素材清单（130 件）
+## 素材清单（150 件）
 
 | 分类 | 素材 ID | 说明 |
 |---|---|---|
@@ -34,6 +34,7 @@ farm-assets/
 | 建筑 | `outdoor_oven` | 砖砌室外炉灶与准备台 |
 | 建筑 | `farm_shed` | 农具棚与存放箱 |
 | 建筑 | `smokehouse` / `windpump` | 烟熏房、抽水风车 |
+| 建筑 | `farm_office` / `root_cellar` | 农场办公室、地下储藏室 |
 | 作物 | `crop_wheat` / `crop_wheat_sprout` | 成熟小麦 / 小麦幼苗 |
 | 作物 | `crop_carrots` / `crop_carrot_sprout` | 成熟胡萝卜 / 胡萝卜幼苗 |
 | 作物 | `crop_pumpkins` / `crop_pumpkin_sprout` | 成熟南瓜 / 南瓜幼苗 |
@@ -43,6 +44,8 @@ farm-assets/
 | 作物 | `crop_potato` / `crop_potato_sprout` | 成熟土豆 / 土豆幼苗 |
 | 作物 | `crop_onion` / `crop_onion_sprout` | 成熟洋葱 / 洋葱幼苗 |
 | 作物 | `crop_lettuce` / `crop_lettuce_sprout` | 成熟生菜 / 生菜幼苗 |
+| 作物 | `crop_pepper` / `crop_pepper_sprout` | 成熟辣椒 / 辣椒幼苗 |
+| 作物 | `crop_cabbage` / `crop_cabbage_sprout` | 成熟卷心菜 / 卷心菜幼苗 |
 | 瓦片 | `grass_tile` | 草地菱形地块 |
 | 瓦片 | `tilled_tile` | 已翻耕的空耕地地块 |
 | 瓦片 | `stone_path` | 带苔藓缝隙的石板路地块 |
@@ -51,6 +54,7 @@ farm-assets/
 | 瓦片 | `gravel_tile` / `flower_tile` | 砾石地块、花卉地块 |
 | 瓦片 | `mud_tile` / `sand_tile` | 泥土地块、沙土地块 |
 | 瓦片 | `reed_tile` / `clover_tile` | 芦苇地块、三叶草地块 |
+| 瓦片 | `moss_tile` / `mulch_tile` | 苔藓地块、覆盖物地块 |
 | 动物 | `cow` / `chicken` / `sheep` / `pig` | 奶牛、母鸡、绵羊、小猪 |
 | 动物 | `duck` / `goat` / `rabbit` / `horse` | 鸭子、山羊、兔子、马 |
 | 动物 | `goose` / `turkey` | 鹅、火鸡 |
@@ -58,6 +62,8 @@ farm-assets/
 | 动物 | `ox` / `squirrel` | 公牛、松鼠 |
 | 动物 | `peacock` / `hedgehog` | 孔雀、刺猬 |
 | 动物 | `lamb` / `duckling` | 羊羔、小鸭 |
+| 动物 | `rooster` / `mole` | 公鸡、鼹鼠 |
+| 动物 | `turtle` / `koi` | 龟、锦鲤 |
 | 装饰 | `oak_tree` / `apple_tree` | 橡树、苹果树 |
 | 装饰 | `fence` | 45° 木栅栏段 |
 | 装饰 | `hay_crate` | 干草捆、木箱与粮袋 |
@@ -72,6 +78,8 @@ farm-assets/
 | 装饰 | `water_wheel` / `stone_wall` | 水车、石墙 |
 | 装饰 | `compost_bin` / `wood_pile` | 堆肥箱、木柴堆 |
 | 装饰 | `picnic_table` / `wheelbarrow` | 野餐桌、独轮车 |
+| 装饰 | `garden_gnome` / `birdhouse` | 花园矮人、鸟屋 |
+| 装饰 | `farm_flag` / `weather_vane` | 农场旗帜、风向标 |
 | UI 资源图标 | `ui_coin` / `ui_energy` / `ui_seedbag` | 金币、体力、种子袋 |
 | UI 资源图标 | `ui_boost` / `ui_wood` / `ui_star` | 加速怀表、木材、星级 |
 | UI 资源图标 | `ui_basket` / `ui_watering_can` | 收获篮、洒水壶 |
@@ -91,6 +99,8 @@ farm-assets/
 | UI 导航与操作 | `ui_clock` / `ui_calendar` | 时钟、日历 |
 | UI 资源图标 | `ui_water_drop` / `ui_fertilizer` | 水滴、肥料 |
 | UI 资源图标 | `ui_seed` / `ui_heart` | 种子、爱心 |
+| UI 资源图标 | `ui_trophy` / `ui_ticket` | 奖杯、票券 |
+| UI 资源图标 | `ui_key` / `ui_medal` | 钥匙、奖章 |
 
 ## 技术规格
 

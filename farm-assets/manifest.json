@@ -68,6 +68,19 @@
       "category": "decor"
     },
     {
+      "id": "birdhouse",
+      "file": "png/birdhouse.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
       "id": "calf",
       "file": "png/calf.png",
       "size": [
@@ -172,6 +185,32 @@
       "category": "crops"
     },
     {
+      "id": "crop_cabbage",
+      "file": "png/crop_cabbage.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_cabbage_sprout",
+      "file": "png/crop_cabbage_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
       "id": "crop_carrot_sprout",
       "file": "png/crop_carrot_sprout.png",
       "size": [
@@ -265,6 +304,32 @@
     {
       "id": "crop_onion_sprout",
       "file": "png/crop_onion_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_pepper",
+      "file": "png/crop_pepper.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_pepper_sprout",
+      "file": "png/crop_pepper_sprout.png",
       "size": [
         512,
         512
@@ -445,6 +510,32 @@
       "category": "decor"
     },
     {
+      "id": "farm_flag",
+      "file": "png/farm_flag.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "farm_office",
+      "file": "png/farm_office.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "buildings"
+    },
+    {
       "id": "farm_shed",
       "file": "png/farm_shed.png",
       "size": [
@@ -525,6 +616,19 @@
     {
       "id": "garden_arch",
       "file": "png/garden_arch.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "garden_gnome",
+      "file": "png/garden_gnome.png",
       "size": [
         512,
         512
@@ -666,6 +770,19 @@
       "category": "animals"
     },
     {
+      "id": "koi",
+      "file": "png/koi.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "lamb",
       "file": "png/lamb.png",
       "size": [
@@ -718,8 +835,47 @@
       "category": "buildings"
     },
     {
+      "id": "mole",
+      "file": "png/mole.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
+      "id": "moss_tile",
+      "file": "png/moss_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
+    },
+    {
       "id": "mud_tile",
       "file": "png/mud_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
+    },
+    {
+      "id": "mulch_tile",
+      "file": "png/mulch_tile.png",
       "size": [
         512,
         512
@@ -846,6 +1002,32 @@
         471
       ],
       "category": "tiles"
+    },
+    {
+      "id": "rooster",
+      "file": "png/rooster.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
+      "id": "root_cellar",
+      "file": "png/root_cellar.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "buildings"
     },
     {
       "id": "sand_tile",
@@ -1006,6 +1188,19 @@
     {
       "id": "turkey",
       "file": "png/turkey.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
+      "id": "turtle",
+      "file": "png/turtle.png",
       "size": [
         512,
         512
@@ -1277,6 +1472,19 @@
       "category": "ui"
     },
     {
+      "id": "ui_key",
+      "file": "png/ui_key.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
       "id": "ui_lock",
       "file": "png/ui_lock.png",
       "size": [
@@ -1292,6 +1500,19 @@
     {
       "id": "ui_map",
       "file": "png/ui_map.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_medal",
+      "file": "png/ui_medal.png",
       "size": [
         512,
         512
@@ -1511,6 +1732,19 @@
       "category": "ui"
     },
     {
+      "id": "ui_ticket",
+      "file": "png/ui_ticket.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
       "id": "ui_toggle",
       "file": "png/ui_toggle.png",
       "size": [
@@ -1526,6 +1760,19 @@
     {
       "id": "ui_tooltip",
       "file": "png/ui_tooltip.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_trophy",
+      "file": "png/ui_trophy.png",
       "size": [
         512,
         512
@@ -1604,6 +1851,19 @@
     {
       "id": "water_wheel",
       "file": "png/water_wheel.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "weather_vane",
+      "file": "png/weather_vane.png",
       "size": [
         512,
         512
