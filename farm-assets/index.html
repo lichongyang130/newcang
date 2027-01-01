@@ -132,11 +132,11 @@
 <body>
 <header>
   <h1>Meadow Grove · 原创等距 2.5D 农场素材包</h1>
-  <p>为农场经营类游戏独立设计的原创美术素材，不复制任何现有商业游戏的角色、建筑或 UI。共 240 件 512×512 透明 PNG，场景物件底部锚点对齐、UI 图标与组件居中锚点对齐。</p>
+  <p>为农场经营类游戏独立设计的原创美术素材，不复制任何现有商业游戏的角色、建筑或 UI。共 290 件 512×512 透明 PNG，场景物件底部锚点对齐、UI 图标与组件居中锚点对齐。</p>
   <div>
     <span class="tag">等距 2.5D · 45°</span>
     <span class="tag">手绘柔和明暗 + 清晰描边</span>
-    <span class="tag">240 件透明 PNG</span>
+    <span class="tag">290 件透明 PNG</span>
     <span class="tag">场景锚点 (256, 471) · UI 锚点 (256, 256)</span>
   </div>
 </header>
@@ -196,6 +196,10 @@ const assets = [
   { id: "barn_snow",     label: "雪地谷仓", cat: "buildings" },
   { id: "chicken_tractor", label: "移动鸡舍", cat: "buildings" },
   { id: "outdoor_pottery_kiln", label: "陶艺窑", cat: "buildings" },
+  { id: "woodshed",      label: "木柴棚",   cat: "buildings" },
+  { id: "outdoor_wash_station", label: "户外洗涤台", cat: "buildings" },
+  { id: "outdoor_bread_oven", label: "面包窑",   cat: "buildings" },
+  { id: "outdoor_potting_shed", label: "育苗换盆棚", cat: "buildings" },
   { id: "crop_wheat",    label: "小麦田",   cat: "crops" },
   { id: "crop_carrots",  label: "胡萝卜田", cat: "crops" },
   { id: "crop_pumpkins", label: "南瓜田",   cat: "crops" },
@@ -244,6 +248,20 @@ const assets = [
   { id: "crop_melon_sprout", label: "甜瓜幼苗", cat: "crops" },
   { id: "crop_watermelon", label: "西瓜田",   cat: "crops" },
   { id: "crop_watermelon_sprout", label: "西瓜幼苗", cat: "crops" },
+  { id: "crop_leek", label: "韭葱田",   cat: "crops" },
+  { id: "crop_leek_sprout", label: "韭葱幼苗", cat: "crops" },
+  { id: "crop_turnip", label: "大头菜田", cat: "crops" },
+  { id: "crop_turnip_sprout", label: "大头菜幼苗", cat: "crops" },
+  { id: "crop_spinach", label: "菠菜田",   cat: "crops" },
+  { id: "crop_spinach_sprout", label: "菠菜幼苗", cat: "crops" },
+  { id: "crop_cucumber", label: "黄瓜田",   cat: "crops" },
+  { id: "crop_cucumber_sprout", label: "黄瓜幼苗", cat: "crops" },
+  { id: "crop_squash", label: "胡桃南瓜田", cat: "crops" },
+  { id: "crop_squash_sprout", label: "胡桃南瓜幼苗", cat: "crops" },
+  { id: "crop_kale", label: "羽衣甘蓝田", cat: "crops" },
+  { id: "crop_kale_sprout", label: "羽衣甘蓝幼苗", cat: "crops" },
+  { id: "crop_broccoli", label: "西兰花田", cat: "crops" },
+  { id: "crop_broccoli_sprout", label: "西兰花幼苗", cat: "crops" },
   { id: "grass_tile",    label: "草地瓦片", cat: "tiles" },
   { id: "tilled_tile",   label: "耕地瓦片", cat: "tiles" },
   { id: "stone_path",    label: "石板路",   cat: "tiles" },
@@ -269,6 +287,10 @@ const assets = [
   { id: "marble_tile",   label: "大理石地块", cat: "tiles" },
   { id: "clay_tile",     label: "黏土瓦片", cat: "tiles" },
   { id: "chalk_tile",    label: "白垩石地块", cat: "tiles" },
+  { id: "sandstone_tile", label: "砂岩地块", cat: "tiles" },
+  { id: "pebble_tile",   label: "圆石地块", cat: "tiles" },
+  { id: "basalt_tile",   label: "玄武岩地块", cat: "tiles" },
+  { id: "limestone_tile", label: "石灰石地块", cat: "tiles" },
   { id: "cow",           label: "奶牛",     cat: "animals" },
   { id: "chicken",       label: "母鸡",     cat: "animals" },
   { id: "sheep",         label: "绵羊",     cat: "animals" },
@@ -309,6 +331,16 @@ const assets = [
   { id: "raccoon",       label: "浣熊",     cat: "animals" },
   { id: "hamster",       label: "仓鼠",     cat: "animals" },
   { id: "guinea_pig",    label: "豚鼠",     cat: "animals" },
+  { id: "beaver",        label: "海狸",     cat: "animals" },
+  { id: "otter",         label: "水獭",     cat: "animals" },
+  { id: "piglet",        label: "小猪崽",   cat: "animals" },
+  { id: "kitten",        label: "小猫",     cat: "animals" },
+  { id: "quail",         label: "鹌鹑",     cat: "animals" },
+  { id: "guinea_fowl",   label: "珍珠鸡",   cat: "animals" },
+  { id: "foal",          label: "小马驹",   cat: "animals" },
+  { id: "gosling",       label: "小鹅",     cat: "animals" },
+  { id: "pigeon",        label: "鸽子",     cat: "animals" },
+  { id: "sparrow",       label: "麻雀",     cat: "animals" },
   { id: "oak_tree",      label: "橡树",     cat: "decor" },
   { id: "apple_tree",    label: "苹果树",   cat: "decor" },
   { id: "fence",         label: "木栅栏",   cat: "decor" },
@@ -350,6 +382,9 @@ const assets = [
   { id: "rain_barrel",   label: "雨水桶",   cat: "decor" },
   { id: "outdoor_chair", label: "户外椅子", cat: "decor" },
   { id: "garden_planter", label: "花园种植盆", cat: "decor" },
+  { id: "picnic_blanket", label: "野餐垫",   cat: "decor" },
+  { id: "garden_table",  label: "花园茶桌", cat: "decor" },
+  { id: "garden_urn",    label: "花园装饰花瓶", cat: "decor" },
   { id: "ui_coin",       label: "金币",     cat: "ui" },
   { id: "ui_energy",     label: "体力",     cat: "ui" },
   { id: "ui_seedbag",    label: "种子袋",   cat: "ui" },
@@ -415,6 +450,21 @@ const assets = [
   { id: "ui_list",       label: "列表",     cat: "ui" },
   { id: "ui_sort",       label: "排序",     cat: "ui" },
   { id: "ui_pin",        label: "固定",     cat: "ui" },
+  { id: "ui_edit",       label: "编辑",     cat: "ui" },
+  { id: "ui_delete",     label: "删除",     cat: "ui" },
+  { id: "ui_copy",       label: "复制",     cat: "ui" },
+  { id: "ui_undo",       label: "撤销",     cat: "ui" },
+  { id: "ui_redo",       label: "重做",     cat: "ui" },
+  { id: "ui_print",      label: "打印",     cat: "ui" },
+  { id: "ui_calculator", label: "计算器",   cat: "ui" },
+  { id: "ui_export",     label: "导出",     cat: "ui" },
+  { id: "ui_import",     label: "导入",     cat: "ui" },
+  { id: "ui_qr",         label: "二维码",   cat: "ui" },
+  { id: "ui_barcode",    label: "条形码",   cat: "ui" },
+  { id: "ui_scan",       label: "扫描",     cat: "ui" },
+  { id: "ui_check",      label: "确认",     cat: "ui" },
+  { id: "ui_warning",    label: "警告",     cat: "ui" },
+  { id: "ui_cart",       label: "购物车",   cat: "ui" },
 ];
 const CAT_LABELS = {
   buildings: "建筑", crops: "作物地块", tiles: "地面瓦片",
