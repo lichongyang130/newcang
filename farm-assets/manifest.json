@@ -16,6 +16,19 @@
       "category": "decor"
     },
     {
+      "id": "badger",
+      "file": "png/badger.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "barn",
       "file": "png/barn.png",
       "size": [
@@ -27,6 +40,45 @@
         471
       ],
       "category": "buildings"
+    },
+    {
+      "id": "barn_snow",
+      "file": "png/barn_snow.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "buildings"
+    },
+    {
+      "id": "bear",
+      "file": "png/bear.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
+      "id": "bee_hotel",
+      "file": "png/bee_hotel.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
     },
     {
       "id": "beehive",
@@ -44,6 +96,32 @@
     {
       "id": "bench",
       "file": "png/bench.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "bird_cage",
+      "file": "png/bird_cage.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "bird_feeder",
+      "file": "png/bird_feeder.png",
       "size": [
         512,
         512
@@ -94,6 +172,45 @@
       "category": "animals"
     },
     {
+      "id": "cat",
+      "file": "png/cat.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
+      "id": "chalk_tile",
+      "file": "png/chalk_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
+    },
+    {
+      "id": "chick",
+      "file": "png/chick.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "chicken",
       "file": "png/chicken.png",
       "size": [
@@ -120,8 +237,47 @@
       "category": "buildings"
     },
     {
+      "id": "chicken_tractor",
+      "file": "png/chicken_tractor.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "buildings"
+    },
+    {
+      "id": "clay_tile",
+      "file": "png/clay_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
+    },
+    {
       "id": "clover_tile",
       "file": "png/clover_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
+    },
+    {
+      "id": "cobblestone_tile",
+      "file": "png/cobblestone_tile.png",
       "size": [
         512,
         512
@@ -159,6 +315,71 @@
       "category": "animals"
     },
     {
+      "id": "crab",
+      "file": "png/crab.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
+      "id": "crop_asparagus",
+      "file": "png/crop_asparagus.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_asparagus_sprout",
+      "file": "png/crop_asparagus_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_bean",
+      "file": "png/crop_bean.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_bean_sprout",
+      "file": "png/crop_bean_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
       "id": "crop_berries",
       "file": "png/crop_berries.png",
       "size": [
@@ -174,6 +395,32 @@
     {
       "id": "crop_berry_sprout",
       "file": "png/crop_berry_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_blueberry",
+      "file": "png/crop_blueberry.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_blueberry_sprout",
+      "file": "png/crop_blueberry_sprout.png",
       "size": [
         512,
         512
@@ -237,6 +484,32 @@
       "category": "crops"
     },
     {
+      "id": "crop_cauliflower",
+      "file": "png/crop_cauliflower.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_cauliflower_sprout",
+      "file": "png/crop_cauliflower_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
       "id": "crop_corn",
       "file": "png/crop_corn.png",
       "size": [
@@ -252,6 +525,58 @@
     {
       "id": "crop_corn_sprout",
       "file": "png/crop_corn_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_eggplant",
+      "file": "png/crop_eggplant.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_eggplant_sprout",
+      "file": "png/crop_eggplant_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_grape",
+      "file": "png/crop_grape.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_grape_sprout",
+      "file": "png/crop_grape_sprout.png",
       "size": [
         512,
         512
@@ -289,6 +614,32 @@
       "category": "crops"
     },
     {
+      "id": "crop_melon",
+      "file": "png/crop_melon.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_melon_sprout",
+      "file": "png/crop_melon_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
       "id": "crop_onion",
       "file": "png/crop_onion.png",
       "size": [
@@ -304,6 +655,32 @@
     {
       "id": "crop_onion_sprout",
       "file": "png/crop_onion_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_pea",
+      "file": "png/crop_pea.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_pea_sprout",
+      "file": "png/crop_pea_sprout.png",
       "size": [
         512,
         512
@@ -393,6 +770,84 @@
       "category": "crops"
     },
     {
+      "id": "crop_radish",
+      "file": "png/crop_radish.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_radish_sprout",
+      "file": "png/crop_radish_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_rice",
+      "file": "png/crop_rice.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_rice_sprout",
+      "file": "png/crop_rice_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_sunflower",
+      "file": "png/crop_sunflower.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_sunflower_sprout",
+      "file": "png/crop_sunflower_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
       "id": "crop_tomato",
       "file": "png/crop_tomato.png",
       "size": [
@@ -408,6 +863,32 @@
     {
       "id": "crop_tomato_sprout",
       "file": "png/crop_tomato_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_watermelon",
+      "file": "png/crop_watermelon.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_watermelon_sprout",
+      "file": "png/crop_watermelon_sprout.png",
       "size": [
         512,
         512
@@ -445,6 +926,45 @@
       "category": "crops"
     },
     {
+      "id": "crop_zucchini",
+      "file": "png/crop_zucchini.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_zucchini_sprout",
+      "file": "png/crop_zucchini_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "deer",
+      "file": "png/deer.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "dirt_tile",
       "file": "png/dirt_tile.png",
       "size": [
@@ -456,6 +976,19 @@
         471
       ],
       "category": "tiles"
+    },
+    {
+      "id": "dog",
+      "file": "png/dog.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
     },
     {
       "id": "donkey",
@@ -562,6 +1095,19 @@
       "category": "buildings"
     },
     {
+      "id": "farmhouse_autumn",
+      "file": "png/farmhouse_autumn.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "buildings"
+    },
+    {
       "id": "fence",
       "file": "png/fence.png",
       "size": [
@@ -601,6 +1147,19 @@
       "category": "tiles"
     },
     {
+      "id": "fox",
+      "file": "png/fox.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "frog",
       "file": "png/frog.png",
       "size": [
@@ -627,8 +1186,73 @@
       "category": "decor"
     },
     {
+      "id": "garden_fountain",
+      "file": "png/garden_fountain.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
       "id": "garden_gnome",
       "file": "png/garden_gnome.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "garden_lantern",
+      "file": "png/garden_lantern.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "garden_planter",
+      "file": "png/garden_planter.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "garden_sundial",
+      "file": "png/garden_sundial.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "garden_swings",
+      "file": "png/garden_swings.png",
       "size": [
         512,
         512
@@ -731,6 +1355,32 @@
       "category": "buildings"
     },
     {
+      "id": "guinea_pig",
+      "file": "png/guinea_pig.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
+      "id": "hamster",
+      "file": "png/hamster.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "hay_crate",
       "file": "png/hay_crate.png",
       "size": [
@@ -742,6 +1392,19 @@
         471
       ],
       "category": "decor"
+    },
+    {
+      "id": "hay_tile",
+      "file": "png/hay_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
     },
     {
       "id": "hedgehog",
@@ -768,6 +1431,32 @@
         471
       ],
       "category": "animals"
+    },
+    {
+      "id": "ice_house",
+      "file": "png/ice_house.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "buildings"
+    },
+    {
+      "id": "ice_tile",
+      "file": "png/ice_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
     },
     {
       "id": "koi",
@@ -809,6 +1498,19 @@
       "category": "decor"
     },
     {
+      "id": "leaf_tile",
+      "file": "png/leaf_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
+    },
+    {
       "id": "mailbox",
       "file": "png/mailbox.png",
       "size": [
@@ -820,6 +1522,19 @@
         471
       ],
       "category": "decor"
+    },
+    {
+      "id": "marble_tile",
+      "file": "png/marble_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
     },
     {
       "id": "market_stall",
@@ -887,8 +1602,47 @@
       "category": "tiles"
     },
     {
+      "id": "mule",
+      "file": "png/mule.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "oak_tree",
       "file": "png/oak_tree.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "outdoor_chair",
+      "file": "png/outdoor_chair.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "outdoor_firepit",
+      "file": "png/outdoor_firepit.png",
       "size": [
         512,
         512
@@ -913,6 +1667,32 @@
       "category": "buildings"
     },
     {
+      "id": "outdoor_pottery_kiln",
+      "file": "png/outdoor_pottery_kiln.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "buildings"
+    },
+    {
+      "id": "owl",
+      "file": "png/owl.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "ox",
       "file": "png/ox.png",
       "size": [
@@ -926,8 +1706,34 @@
       "category": "animals"
     },
     {
+      "id": "parrot",
+      "file": "png/parrot.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "peacock",
       "file": "png/peacock.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
+      "id": "pheasant",
+      "file": "png/pheasant.png",
       "size": [
         512,
         512
@@ -978,6 +1784,19 @@
       "category": "decor"
     },
     {
+      "id": "puddle_tile",
+      "file": "png/puddle_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
+    },
+    {
       "id": "rabbit",
       "file": "png/rabbit.png",
       "size": [
@@ -989,6 +1808,32 @@
         471
       ],
       "category": "animals"
+    },
+    {
+      "id": "raccoon",
+      "file": "png/raccoon.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
+      "id": "rain_barrel",
+      "file": "png/rain_barrel.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
     },
     {
       "id": "reed_tile",
@@ -1095,6 +1940,19 @@
       "category": "buildings"
     },
     {
+      "id": "slate_tile",
+      "file": "png/slate_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
+    },
+    {
       "id": "smokehouse",
       "file": "png/smokehouse.png",
       "size": [
@@ -1106,6 +1964,19 @@
         471
       ],
       "category": "buildings"
+    },
+    {
+      "id": "snail",
+      "file": "png/snail.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
     },
     {
       "id": "squirrel",
@@ -1173,6 +2044,19 @@
       "category": "decor"
     },
     {
+      "id": "swan",
+      "file": "png/swan.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "tilled_tile",
       "file": "png/tilled_tile.png",
       "size": [
@@ -1184,6 +2068,19 @@
         471
       ],
       "category": "tiles"
+    },
+    {
+      "id": "tool_rack",
+      "file": "png/tool_rack.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
     },
     {
       "id": "turkey",
@@ -1227,6 +2124,19 @@
     {
       "id": "ui_basket",
       "file": "png/ui_basket.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_book",
+      "file": "png/ui_book.png",
       "size": [
         512,
         512
@@ -1342,6 +2252,32 @@
       "category": "ui"
     },
     {
+      "id": "ui_compass",
+      "file": "png/ui_compass.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_download",
+      "file": "png/ui_download.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
       "id": "ui_dropdown",
       "file": "png/ui_dropdown.png",
       "size": [
@@ -1407,6 +2343,45 @@
       "category": "ui"
     },
     {
+      "id": "ui_fullscreen",
+      "file": "png/ui_fullscreen.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_gift",
+      "file": "png/ui_gift.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_grid",
+      "file": "png/ui_grid.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
       "id": "ui_harvest",
       "file": "png/ui_harvest.png",
       "size": [
@@ -1422,6 +2397,19 @@
     {
       "id": "ui_heart",
       "file": "png/ui_heart.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_help",
+      "file": "png/ui_help.png",
       "size": [
         512,
         512
@@ -1459,6 +2447,19 @@
       "category": "ui"
     },
     {
+      "id": "ui_hourglass",
+      "file": "png/ui_hourglass.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
       "id": "ui_inventory",
       "file": "png/ui_inventory.png",
       "size": [
@@ -1474,6 +2475,19 @@
     {
       "id": "ui_key",
       "file": "png/ui_key.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_list",
+      "file": "png/ui_list.png",
       "size": [
         512,
         512
@@ -1537,6 +2551,19 @@
       "category": "ui"
     },
     {
+      "id": "ui_mute",
+      "file": "png/ui_mute.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
       "id": "ui_notification",
       "file": "png/ui_notification.png",
       "size": [
@@ -1576,6 +2603,19 @@
       "category": "ui"
     },
     {
+      "id": "ui_pin",
+      "file": "png/ui_pin.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
       "id": "ui_play",
       "file": "png/ui_play.png",
       "size": [
@@ -1604,6 +2644,32 @@
     {
       "id": "ui_radio",
       "file": "png/ui_radio.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_refresh",
+      "file": "png/ui_refresh.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_save",
+      "file": "png/ui_save.png",
       "size": [
         512,
         512
@@ -1667,6 +2733,19 @@
       "category": "ui"
     },
     {
+      "id": "ui_share",
+      "file": "png/ui_share.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
       "id": "ui_shop",
       "file": "png/ui_shop.png",
       "size": [
@@ -1695,6 +2774,32 @@
     {
       "id": "ui_slider",
       "file": "png/ui_slider.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_sort",
+      "file": "png/ui_sort.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_sound",
+      "file": "png/ui_sound.png",
       "size": [
         512,
         512
@@ -1784,6 +2889,19 @@
       "category": "ui"
     },
     {
+      "id": "ui_upload",
+      "file": "png/ui_upload.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
       "id": "ui_water_drop",
       "file": "png/ui_water_drop.png",
       "size": [
@@ -1821,6 +2939,32 @@
         256
       ],
       "category": "ui"
+    },
+    {
+      "id": "ui_zoom",
+      "file": "png/ui_zoom.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "water_mill",
+      "file": "png/water_mill.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "buildings"
     },
     {
       "id": "water_tile",
@@ -1901,6 +3045,19 @@
       "category": "decor"
     },
     {
+      "id": "wind_chime",
+      "file": "png/wind_chime.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
       "id": "windmill",
       "file": "png/windmill.png",
       "size": [
@@ -1925,6 +3082,19 @@
         471
       ],
       "category": "buildings"
+    },
+    {
+      "id": "wood_floor_tile",
+      "file": "png/wood_floor_tile.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "tiles"
     },
     {
       "id": "wood_pile",
