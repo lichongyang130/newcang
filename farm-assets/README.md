@@ -9,7 +9,7 @@ farm-assets/
 ├── index.html               # 素材总览 + 可交互等距场景试摆页 + UI 预览
 ├── preview.png              # 静态拼图预览
 ├── manifest.json            # 机器可读清单（尺寸、锚点、分类）
-├── png/                     # 游戏-ready 透明 PNG（512×512，共 320 件）
+├── png/                     # 游戏-ready 透明 PNG（512×512，共 340 件）
 ├── raw/                     # 原始生成图（洋红底，1024×1024，无损 WebP；兼容 PNG）
 └── tools/
     ├── process_assets.py    # 色键抠图 -> 统一尺寸/锚点 -> 输出清单
@@ -18,7 +18,7 @@ farm-assets/
     └── export_atlas.py      # 导出网格图集与 rect/anchor/pivot JSON
 ```
 
-## 素材清单（320 件）
+## 素材清单（340 件）
 
 | 分类 | 素材 ID | 说明 |
 |---|---|---|
@@ -41,6 +41,7 @@ farm-assets/
 | 建筑 | `woodshed` / `outdoor_wash_station` | 木柴棚、户外洗涤台 |
 | 建筑 | `outdoor_bread_oven` / `outdoor_potting_shed` | 面包窑、育苗换盆棚 |
 | 建筑 | `cold_frame` | 玻璃覆盖的冷框架育苗床 |
+| 建筑 | `charcoal_kiln` / `compost_shed` | 炭窑、堆肥棚 |
 | 作物 | `crop_wheat` / `crop_wheat_sprout` | 成熟小麦 / 小麦幼苗 |
 | 作物 | `crop_carrots` / `crop_carrot_sprout` | 成熟胡萝卜 / 胡萝卜幼苗 |
 | 作物 | `crop_pumpkins` / `crop_pumpkin_sprout` | 成熟南瓜 / 南瓜幼苗 |
@@ -76,6 +77,9 @@ farm-assets/
 | 作物 | `crop_parsnip` / `crop_parsnip_sprout` | 成熟欧防风 / 欧防风幼苗 |
 | 作物 | `crop_rhubarb` / `crop_rhubarb_sprout` | 成熟大黄 / 大黄幼苗 |
 | 作物 | `crop_artichoke` / `crop_artichoke_sprout` | 成熟洋蓟 / 洋蓟幼苗 |
+| 作物 | `crop_okra` / `crop_okra_sprout` | 成熟秋葵 / 秋葵幼苗 |
+| 作物 | `crop_cardoon` / `crop_cardoon_sprout` | 成熟菊苣 / 菊苣幼苗 |
+| 作物 | `crop_fennel` / `crop_fennel_sprout` | 成熟茴香 / 茴香幼苗 |
 | 瓦片 | `grass_tile` | 草地菱形地块 |
 | 瓦片 | `tilled_tile` | 已翻耕的空耕地地块 |
 | 瓦片 | `stone_path` | 带苔藓缝隙的石板路地块 |
@@ -121,6 +125,8 @@ farm-assets/
 | 动物 | `puppy` / `fawn` | 小狗、小鹿 |
 | 动物 | `heron` / `crane` | 苍鹭、鹤 |
 | 动物 | `axolotl` / `newt` | 粉色 axolotl、水螈 |
+| 动物 | `chameleon` / `gecko` | 变色龙、壁虎 |
+| 动物 | `sable` / `ferret` / `wolverine` | 貂、黑脚雪貂、狼獾 |
 | 装饰 | `oak_tree` / `apple_tree` | 橡树、苹果树 |
 | 装饰 | `fence` | 45° 木栅栏段 |
 | 装饰 | `hay_crate` | 干草捆、木箱与粮袋 |
@@ -151,6 +157,7 @@ farm-assets/
 | 装饰 | `garden_urn` | 石质花园装饰花瓶与花卉 |
 | 装饰 | `outdoor_rug` | 陶红与奶油色几何图案户外地毯 |
 | 装饰 | `garden_gate` / `garden_pergola` | 木质花园门、开花凉廊 |
+| 装饰 | `wooden_palisade` / `farm_statue` | 木尖桩栅栏、农场雕像 |
 | UI 资源图标 | `ui_coin` / `ui_energy` / `ui_seedbag` | 金币、体力、种子袋 |
 | UI 资源图标 | `ui_boost` / `ui_wood` / `ui_star` | 加速怀表、木材、星级 |
 | UI 资源图标 | `ui_basket` / `ui_watering_can` | 收获篮、洒水壶 |
@@ -189,6 +196,8 @@ farm-assets/
 | UI 导航与操作 | `ui_wishlist` / `ui_reward` / `ui_achievement` | 收藏、奖励、成就 |
 | UI 导航与操作 | `ui_favorite` / `ui_clipboard` / `ui_paperclip` | 收藏、剪贴板、回形针 |
 | UI 导航与操作 | `ui_folder` / `ui_bookmark` / `ui_note` | 文件夹、书签、便签 |
+| UI 导航与操作 | `ui_archive` / `ui_inbox` | 归档、收件箱 |
+| UI 导航与操作 | `ui_receipt` / `ui_envelope` / `ui_stapler` | 收据、信封、订书机 |
 
 ## 技术规格
 

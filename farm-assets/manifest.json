@@ -237,6 +237,32 @@
       "category": "tiles"
     },
     {
+      "id": "chameleon",
+      "file": "png/chameleon.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
+      "id": "charcoal_kiln",
+      "file": "png/charcoal_kiln.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "buildings"
+    },
+    {
       "id": "chick",
       "file": "png/chick.png",
       "size": [
@@ -365,6 +391,19 @@
         471
       ],
       "category": "decor"
+    },
+    {
+      "id": "compost_shed",
+      "file": "png/compost_shed.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "buildings"
     },
     {
       "id": "cow",
@@ -588,6 +627,32 @@
       "category": "crops"
     },
     {
+      "id": "crop_cardoon",
+      "file": "png/crop_cardoon.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_cardoon_sprout",
+      "file": "png/crop_cardoon_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
       "id": "crop_carrot_sprout",
       "file": "png/crop_carrot_sprout.png",
       "size": [
@@ -744,6 +809,32 @@
       "category": "crops"
     },
     {
+      "id": "crop_fennel",
+      "file": "png/crop_fennel.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_fennel_sprout",
+      "file": "png/crop_fennel_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
       "id": "crop_grape",
       "file": "png/crop_grape.png",
       "size": [
@@ -863,6 +954,32 @@
     {
       "id": "crop_melon_sprout",
       "file": "png/crop_melon_sprout.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_okra",
+      "file": "png/crop_okra.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "crops"
+    },
+    {
+      "id": "crop_okra_sprout",
+      "file": "png/crop_okra_sprout.png",
       "size": [
         512,
         512
@@ -1446,6 +1563,19 @@
       "category": "buildings"
     },
     {
+      "id": "farm_statue",
+      "file": "png/farm_statue.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
       "id": "farmhouse",
       "file": "png/farmhouse.png",
       "size": [
@@ -1496,6 +1626,19 @@
         471
       ],
       "category": "decor"
+    },
+    {
+      "id": "ferret",
+      "file": "png/ferret.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
     },
     {
       "id": "flower_bed",
@@ -1704,6 +1847,19 @@
         471
       ],
       "category": "decor"
+    },
+    {
+      "id": "gecko",
+      "file": "png/gecko.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
     },
     {
       "id": "goat",
@@ -2551,6 +2707,19 @@
       "category": "buildings"
     },
     {
+      "id": "sable",
+      "file": "png/sable.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "sand_tile",
       "file": "png/sand_tile.png",
       "size": [
@@ -2826,6 +2995,19 @@
     {
       "id": "ui_achievement",
       "file": "png/ui_achievement.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_archive",
+      "file": "png/ui_archive.png",
       "size": [
         512,
         512
@@ -3162,6 +3344,19 @@
       "category": "ui"
     },
     {
+      "id": "ui_envelope",
+      "file": "png/ui_envelope.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
       "id": "ui_export",
       "file": "png/ui_export.png",
       "size": [
@@ -3346,6 +3541,19 @@
     {
       "id": "ui_import",
       "file": "png/ui_import.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_inbox",
+      "file": "png/ui_inbox.png",
       "size": [
         512,
         512
@@ -3604,6 +3812,19 @@
       "category": "ui"
     },
     {
+      "id": "ui_receipt",
+      "file": "png/ui_receipt.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
       "id": "ui_redo",
       "file": "png/ui_redo.png",
       "size": [
@@ -3788,6 +4009,19 @@
     {
       "id": "ui_sound",
       "file": "png/ui_sound.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        256
+      ],
+      "category": "ui"
+    },
+    {
+      "id": "ui_stapler",
+      "file": "png/ui_stapler.png",
       "size": [
         512,
         512
@@ -4111,6 +4345,19 @@
       "category": "buildings"
     },
     {
+      "id": "wolverine",
+      "file": "png/wolverine.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "animals"
+    },
+    {
       "id": "wood_floor_tile",
       "file": "png/wood_floor_tile.png",
       "size": [
@@ -4139,6 +4386,19 @@
     {
       "id": "wooden_bridge",
       "file": "png/wooden_bridge.png",
+      "size": [
+        512,
+        512
+      ],
+      "anchor": [
+        256,
+        471
+      ],
+      "category": "decor"
+    },
+    {
+      "id": "wooden_palisade",
+      "file": "png/wooden_palisade.png",
       "size": [
         512,
         512
